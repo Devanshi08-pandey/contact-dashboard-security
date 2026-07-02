@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Dashboard</title>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Contact <span>Dashboard</span>
+        </div>
+
+        <div class="menu">
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-address-book"></i>
+                Contacts
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i>
+                Analytics
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-envelope"></i>
+                Messages
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </div>
+
+        <div class="logout">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="content">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>Welcome, Admin 👋</h1>
+                <p>Manage all submitted contact requests.</p>
+            </div>
+
+            <div class="admin">
+
+                <div class="avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong><br>
+                    <small>Secure Portal</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Contacts</h3>
+
+                <h2 id="totalContacts">0</h2>
+
+                <p>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    Registered Contacts
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Admin Users</h3>
+
+                <h2>1</h2>
+
+                <p>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Active
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>System Status</h3>
+
+                <h2 class="status">Online</h2>
+
+                <p>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Protected
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Security</h3>
+
+                <h2>
+                    <i class="fa-solid fa-lock"></i>
+                </h2>
+
+                <p>Spring Security Enabled</p>
+
+            </div>
+
+        </div>
+
+        <!-- Contact Table -->
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <h2>Contact Requests</h2>
+
+                <input
+                        id="searchInput"
+                        class="search"
+                        type="text"
+                        placeholder="Search contacts...">
+
+            </div>
+
+            <table id="contactTable">
+
+                <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+                <!-- Rows will be inserted dynamically using Fetch API -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="footer">
+            © 2026 Contact Dashboard |
+            Designed by <strong>Devanshi Pandey</strong>
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Dashboard JavaScript -->
+<script th:src="@{/js/dashboard.js}" defer></script>
+
+</body>
+</html>

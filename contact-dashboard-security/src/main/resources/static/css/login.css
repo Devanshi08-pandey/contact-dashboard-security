@@ -1,0 +1,450 @@
+/* ==========================================
+   CONTACT DASHBOARD
+   Premium Login UI
+   Author : Devanshi Pandey
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+:root{
+
+    --bg:#0D1117;
+    --card:#161B22;
+    --border:#30363D;
+
+    --text:#F5F5F5;
+    --text2:#9CA3AF;
+
+    --green:#22C55E;
+    --red:#EF4444;
+
+    --input:#21262D;
+
+    --hover:#2D333B;
+
+    --shadow:0 25px 60px rgba(0,0,0,.55);
+
+}
+
+body{
+
+    background:linear-gradient(
+            135deg,
+            #0D1117,
+            #161B22,
+            #0F172A);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    color:var(--text);
+
+}
+
+
+/* ===============================
+   Animated Background
+================================ */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+
+    height:600px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.03);
+
+    top:-220px;
+
+    left:-180px;
+
+    filter:blur(20px);
+
+}
+
+body::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.03);
+
+    bottom:-220px;
+
+    right:-180px;
+
+    filter:blur(20px);
+
+}
+
+
+/* ===============================
+   LOGIN CARD
+================================ */
+
+.login-container{
+
+    width:430px;
+
+    background:rgba(22,27,34,.95);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:45px;
+
+    box-shadow:var(--shadow);
+
+    backdrop-filter:blur(18px);
+
+    z-index:10;
+
+    animation:fadeUp .7s ease;
+
+}
+
+
+/* ===============================
+   LOGO
+================================ */
+
+.logo{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:20px;
+
+    background:#21262D;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    margin-bottom:22px;
+
+    font-size:34px;
+
+    color:white;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+
+}
+
+
+/* ===============================
+   TITLE
+================================ */
+
+h1{
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:var(--text2);
+
+    margin-bottom:35px;
+
+    font-size:15px;
+
+}
+
+
+/* ===============================
+   INPUT GROUP
+================================ */
+
+.input-group{
+
+    margin-bottom:22px;
+
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--text2);
+
+    font-size:14px;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--input);
+
+    color:white;
+
+    outline:none;
+
+    border:1px solid transparent;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.input-group input:focus{
+
+    border:1px solid #4B5563;
+
+    background:#2D333B;
+
+}
+
+
+/* ===============================
+   PASSWORD BOX
+================================ */
+
+.password-box{
+
+    position:relative;
+
+}
+
+.password-box i{
+
+    position:absolute;
+
+    right:18px;
+
+    top:18px;
+
+    color:#9CA3AF;
+
+    cursor:pointer;
+
+}
+
+
+/* ===============================
+   OPTIONS
+================================ */
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+    font-size:14px;
+
+}
+
+.options label{
+
+    color:var(--text2);
+
+}
+
+.options a{
+
+    color:#9CA3AF;
+
+    text-decoration:none;
+
+}
+
+.options a:hover{
+
+    color:white;
+
+}
+
+
+/* ===============================
+   LOGIN BUTTON
+================================ */
+
+.login-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:white;
+
+    color:#111827;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.login-btn:hover{
+
+    transform:translateY(-3px);
+
+    background:#E5E7EB;
+
+}
+
+
+/* ===============================
+   ALERTS
+================================ */
+
+.error{
+
+    background:rgba(239,68,68,.15);
+
+    color:#F87171;
+
+    border:1px solid rgba(239,68,68,.3);
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    text-align:center;
+
+}
+
+.logout{
+
+    background:rgba(34,197,94,.15);
+
+    color:#4ADE80;
+
+    border:1px solid rgba(34,197,94,.3);
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    text-align:center;
+
+}
+
+
+/* ===============================
+   FOOTER
+================================ */
+
+.footer{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    color:#6B7280;
+
+    font-size:13px;
+
+}
+
+
+/* ===============================
+   ANIMATION
+================================ */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media(max-width:600px){
+
+    .login-container{
+
+        width:92%;
+
+        padding:35px 25px;
+
+    }
+
+}

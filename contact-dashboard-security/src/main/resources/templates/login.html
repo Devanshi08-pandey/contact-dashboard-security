@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Contact Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/login.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+    </div>
+
+    <!-- Title -->
+
+    <h1>Welcome Back</h1>
+
+    <p class="subtitle">
+
+        Secure Admin Dashboard
+
+    </p>
+
+    <!-- Error -->
+
+    <div class="error" th:if="${param.error}">
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
+        Invalid Username or Password
+
+    </div>
+
+    <!-- Logout -->
+
+    <div class="logout" th:if="${param.logout}">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        Logged out successfully
+
+    </div>
+
+    <!-- Login Form -->
+
+    <form th:action="@{/login}" method="post">
+
+        <!-- Username -->
+
+        <div class="input-group">
+
+            <label>
+
+                Username
+
+            </label>
+
+            <input
+
+                    type="text"
+
+                    name="username"
+
+                    placeholder="Enter Username"
+
+                    required>
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="input-group">
+
+            <label>
+
+                Password
+
+            </label>
+
+            <div class="password-box">
+
+                <input
+
+                        id="password"
+
+                        type="password"
+
+                        name="password"
+
+                        placeholder="Enter Password"
+
+                        required>
+
+                <i
+
+                        id="togglePassword"
+
+                        class="fa-solid fa-eye">
+
+                </i>
+
+            </div>
+
+        </div>
+
+        <!-- Remember -->
+
+        <div class="options">
+
+            <label>
+
+                <input type="checkbox">
+
+                Remember me
+
+            </label>
+
+            <a href="#">
+
+                Forgot Password?
+
+            </a>
+
+        </div>
+
+        <!-- Button -->
+
+        <button class="login-btn" type="submit">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Login
+
+        </button>
+
+    </form>
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        © 2026 Contact Dashboard
+
+        <br>
+
+        Designed by <strong>Devanshi Pandey</strong>
+
+    </div>
+
+</div>
+
+<!-- Password Toggle -->
+
+<script>
+
+    const toggle=document.getElementById("togglePassword");
+
+    const password=document.getElementById("password");
+
+    toggle.addEventListener("click",()=>{
+
+        const type=password.getAttribute("type")==="password"
+            ? "text"
+            : "password";
+
+        password.setAttribute("type",type);
+
+        toggle.classList.toggle("fa-eye");
+
+        toggle.classList.toggle("fa-eye-slash");
+
+    });
+
+</script>
+
+</body>
+
+</html>
